@@ -69,11 +69,13 @@ function loadSheetTable() {
 }
 
 function showItem(item, uid) {
+  const speechBubble = document.querySelector("#item-status");
+  speechBubble.classList.add("hidden")
+
   document.title = `${item["What Item did you lose?"] || "Item details"} | Lost & Found`;
   document.querySelector("#page-title").textContent = item["What Item did you lose?"] || "Unlabeled item";
   document.querySelector("#item-kicker").textContent = "Community case file";
   document.querySelector("#item-id").textContent = item["Unique ID"] || uid;
-  document.querySelector("#item-status").textContent = "Lost item / clue open";
   document.querySelector("#item-location").textContent = item["Where did you lose it?"] || "Location unavailable";
   document.querySelector("#item-date").textContent = item["When did you lose it?"] || "Date unavailable";
   const contactLink = document.querySelector("#item-contact");
