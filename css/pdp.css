@@ -236,6 +236,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .item-image-frame,
   .speech {
     transform: none;

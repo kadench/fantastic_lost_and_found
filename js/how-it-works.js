@@ -2,7 +2,7 @@ const reportIntent = document.querySelector("#report-intent");
 const reportType = new URLSearchParams(window.location.search).get("type");
 
 if (reportIntent && (reportType === "lost" || reportType === "found")) {
-  reportIntent.textContent = `You are starting a ${reportType} item report. Contact the site administrator to continue.`;
+  reportIntent.textContent = `You are starting a ${reportType} item report. Add your email so someone can contact you about it.`;
 }
 
 const submitForm = document.querySelector("#submit-item-form");
@@ -26,7 +26,20 @@ submitForm?.addEventListener("submit", async (event) => {
     });
   } catch(err) {}
   submitForm.reset();
-  submitStatus.textContent = "Your report has been submitted. Thank you!";
+  let secondsRemaining = 5;
+  submitStatus.textContent = `Your report has been submitted. Returning home in ${secondsRemaining} seconds.`;
+
+  const redirectTimer = window.setInterval(() => {
+    secondsRemaining -= 1;
+
+    if (secondsRemaining === 0) {
+      window.clearInterval(redirectTimer);
+      window.location.href = "./";
+      return;
+    }
+
+    submitStatus.textContent = `Your report has been submitted. Returning home in ${secondsRemaining} seconds.`;
+  }, 1000);
 });
 
 submitForm?.addEventListener("reset", () => {

@@ -1,7 +1,5 @@
 const SHEET_ID = "1LgzMyrQwCQs6pbGASxL4dwbeRqfvFDgiQ1ksC3tu8oo";
 const SHEET_GID = "1874400783";
-const ADMIN_CONTACT = "lostfound@example.com";
-
 const statusMessage = document.querySelector("#pdp-status");
 const itemDetail = document.querySelector("#item-detail");
 const itemImage = document.querySelector("#item-image");
@@ -14,8 +12,15 @@ function setStatus(message, isError = false) {
 
 function normalizeImageUrl(value) {
   const source = String(value || "").trim();
-  const driveId = source.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/)?.[1];
-  return driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200` : source;
+  const redirectedSource = source.match(/[?&]q=([^&]+)/)?.[1];
+  const imageSource = redirectedSource ? decodeURIComponent(redirectedSource) : source;
+  const driveId = imageSource.match(
+    /drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:[^#]*&)?id=)([\w-]+)/
+  )?.[1];
+
+  return driveId
+    ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`
+    : imageSource;
 }
 
 function formatPhoneNumbers(value) {
@@ -79,11 +84,18 @@ function showItem(item, uid) {
   document.querySelector("#item-location").textContent = item["Where did you lose it?"] || "Location unavailable";
   document.querySelector("#item-date").textContent = item["When did you lose it?"] || "Date unavailable";
   const contactLink = document.querySelector("#item-contact");
-  const formattedAdminContact = formatPhoneNumbers(ADMIN_CONTACT);
-  contactLink.textContent = formattedAdminContact;
-  contactLink.href = formattedAdminContact.includes("@") ? `mailto:${formattedAdminContact}` : `tel:${formattedAdminContact.replace(/[^\d+]/g, "")}`;
+  const contact = formatPhoneNumbers(item["Contact information:"]);
+  contactLink.textContent = contact || "Contact information unavailable";
 
-  const imageUrl = normalizeImageUrl(item.Image);
+  if (contact) {
+    contactLink.href = contact.includes("@")
+      ? `mailto:${contact}`
+      : `tel:${contact.replace(/[^\d+]/g, "")}`;
+  } else {
+    contactLink.removeAttribute("href");
+  }
+
+  const imageUrl = normalizeImageUrl(item["image-bandaid"]);
   itemImage.hidden = true;
   itemImagePlaceholder.hidden = true;
   if (imageUrl) {

@@ -186,6 +186,11 @@
   flex: 1 1 100%;
 }
 
+#items-title {
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .listings-heading {
   display: flex;
   align-items: end;
