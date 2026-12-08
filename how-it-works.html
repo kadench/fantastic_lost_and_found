@@ -62,38 +62,55 @@
             class="submit-form"
             id="submit-item-form"
             action="https://docs.google.com/forms/d/e/1FAIpQLSdBk7lZ3rh7pn_MDJaotSAkqi9Go1bPOYaET9tnpK2PsS1rOQ/formResponse"
+            novalidate
           >
             <div class="submit-form-grid">
               <div class="field">
-                <label for="X">What Item did you lose?</label>
+                <label for="item-description">What item did you lose?</label>
                 <input
                   id="item-description"
                   name="entry.1616918175"
                   type="text"
                   placeholder="e.g. blue backpack"
+                  aria-describedby="item-description-error"
+                  required
                 />
+                <p class="field-error" id="item-description-error" hidden></p>
               </div>
               <div class="field">
-                <label for="entry.428606175">Where did you lose it?</label>
+                <label for="item-location">Where did you lose it?</label>
                 <input
                   id="item-location"
                   name="entry.428606175"
                   type="text"
                   placeholder="e.g. library entrance"
+                  aria-describedby="item-location-error"
+                  required
                 />
+                <p class="field-error" id="item-location-error" hidden></p>
               </div>
               <div class="field">
-                <label for="entry.1681815111">When did you lose it?</label>
-                <input id="item-date" name="entry.1681815111" type="date" />
+                <label for="item-date">When did you lose it?</label>
+                <input
+                  id="item-date"
+                  name="entry.1681815111"
+                  type="date"
+                  aria-describedby="item-date-error"
+                  required
+                />
+                <p class="field-error" id="item-date-error" hidden></p>
               </div>
               <div class="field">
-                <label for="entry.800837247">Contact information:</label>
+                <label for="contact-information">Contact information:</label>
                 <input
                   id="contact-information"
                   name="entry.800837247"
                   type="text"
                   placeholder="e.g. email or phone"
+                  aria-describedby="contact-information-error"
+                  required
                 />
+                <p class="field-error" id="contact-information-error" hidden></p>
               </div>
             </div>
             <div class="submit-actions">

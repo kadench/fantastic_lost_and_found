@@ -72,6 +72,7 @@
 .submit-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 1.25rem;
 }
 
@@ -92,8 +93,15 @@
 .submit-status {
   min-height: 1.5rem;
   margin: 1rem 0 0;
-  color: var(--red-on-light);
   font-weight: 800;
+}
+
+.submit-status--error {
+  color: var(--red-on-light);
+}
+
+.submit-status--success {
+  color: var(--green-on-light);
 }
 
 .about-section {
